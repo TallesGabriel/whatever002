@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outcome Memories - Wiki Flashcards</title>
+    <style>
+        /* CONFIGURAÇÕES GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle, #2b0000 0%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #ff0000;
+            text-shadow: 0 0 15px #ff0000;
+        }
+
+        /* MENU DE SELEÇÃO */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .char-button {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .char-button:hover {
+            transform: scale(1.05);
+            border-color: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+        }
+
+        /* SISTEMA DE PÁGINAS (FLASH CARDS) */
+        .page-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none; /* Escondido por padrão */
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        /* Quando a âncora é clicada, exibe a página */
+        .page-overlay:target {
+            display: flex;
+        }
+
+        .flash-card {
+            background: linear-gradient(145deg, #1a0000, #000000);
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            border: 4px solid #ff0000;
+            border-radius: 20px;
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: #ff0000;
+            text-decoration: none;
+            z-index: 110;
+        }
+
+        /* LADO ESQUERDO: IMAGEM */
+        .card-image {
+            flex: 1;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-right: 2px solid #333;
+            padding: 20px;
+        }
+
+        .card-image img {
+            max-width: 100%;
+            max-height: 80%;
+            border-radius: 10px;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+            border: 2px solid #444;
+        }
+
+        /* LADO DIREITO: TEXTO */
+        .card-content {
+            flex: 1.5;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        /* CORES DOS NOMES */
+        .killer-name { color: #ff0000; text-shadow: 0 0 10px #ff0000; font-size: 2.5rem; text-transform: uppercase; margin-bottom: 10px; }
+        .survivor-name { color: #0084ff; text-shadow: 0 0 10px #0084ff; font-size: 2.5rem; text-transform: uppercase; margin-bottom: 10px; }
+
+        h3 { color: #ffcc00; margin: 20px 0 10px 0; text-transform: uppercase; border-bottom: 1px solid #444; }
+        
+        p { line-height: 1.6; color: #ddd; margin-bottom: 15px; text-align: justify; }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff0000;
+            margin: 15px 0;
+        }
+
+        /* Scrollbar customizada */
+        .card-content::-webkit-scrollbar { width: 8px; }
+        .card-content::-webkit-scrollbar-track { background: #000; }
+        .card-content::-webkit-scrollbar-thumb { background: #ff0000; border-radius: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <h1>Outcome Memories Wiki</h1>
+
+    <div class="character-grid">
+        <a href="#2011x" class="char-button">2011X (Lord X)</a>
+        <a href="#fleetway" class="char-button">Fleetway</a>
+        <a href="#kolossos" class="char-button">Kolossos</a>
+        <a href="#furnace-m" class="char-button">Furnace (Modern)</a>
+        <a href="#furnace-l" class="char-button">Furnace (Legacy)</a>
+        
+        <a href="#sonic" class="char-button">Sonic</a>
+        <a href="#shadow" class="char-button">Shadow</a>
+        <a href="#knuckles" class="char-button">Knuckles</a>
+        <a href="#metal" class="char-button">Metal Sonic</a>
+        <a href="#supersonic" class="char-button">Super Sonic (RWK)</a>
+    </div>
+
+    <div id="2011x" class="page-overlay">
+        <div class="flash-card">
+            <a href="#" class="close-btn">&times;</a>
+            <div class="card-image">
+                <img src="https://path-to-image/2011x.png" alt="2011X"> </div>
+            <div class="card-content">
+                <h2 class="killer-name">2011X (Lord X)</h2>
+                <p>O mestre dos jogos originais, uma entidade que habita o corpo de Sonic para causar desespero.</p>
+                
+                <h3>Passiva: Internal Suffer</h3>
+                <p>Inimigos próximos têm sua regeneração de stamina reduzida e ouvem sussurros que dificultam a percepção sonora do mapa.</p>
+                
+                <h3>Habilidades</h3>
+                <div class="highlight-box">
+                    <strong>Teleport Slash:</strong> Lord X avança através das dimensões, aparecendo atrás de um sobrevivente e desferindo um golpe crítico.
+                </div>
+                
+                <h3>Lore</h3>
+                <p>Vindo das profundezas de um cartucho corrompido de 2011, ele não busca apenas matar, mas colecionar as almas daqueles que o desafiam em seu "mundo de diversão".</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="furnace-m" class="page-overlay">
+        <div class="flash-card">
+            <a href="#" class="close-btn">&times;</a>
+            <div class="card-image">
+                <img src="https://path-to-image/furnace_modern.png" alt="Furnace Modern">
+            </div>
+            <div class="card-content">
+                <h2 class="killer-name">Furnace (Modern)</h2>
+                <p>A versão refinada e tecnológica da máquina de incineração de Starved Sonic.</p>
+                
+                <h3>Passiva: Fuel of Despair</h3>
+                <p>Quanto mais tempo persegue um alvo, mais quente seu motor fica, aumentando sua velocidade de movimento e quebra de barricadas.</p>
+                
+                <h3>Habilidades</h3>
+                <div class="highlight-box">
+                    <strong>Overheat Jet:</strong> Dispara jatos de chamas das suas turbinas, incinerando sobreviventes em um cone frontal.
+                </div>
+                
+                <h3>Lore</h3>
+                <p>Criado para capturar e cozinhar presas com precisão cirúrgica, Furnace Modern é a evolução fria de uma mente culinária perturbada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="sonic" class="page-overlay">
+        <div class="flash-card">
+            <a href="#" class="close-btn">&times;</a>
+            <div class="card-image">
+                <img src="https://path-to-image/sonic.png" alt="Sonic">
+            </div>
+            <div class="card-content">
+                <h2 class="survivor-name">Sonic the Hedgehog</h2>
+                <p>O protagonista que agora luta para sobreviver às versões distorcidas de si mesmo.</p>
+                
+                <h3>Passiva: Blue Blur</h3>
+                <p>Sua stamina regenera 15% mais rápido que outros sobreviventes enquanto ele está em movimento.</p>
+                
+                <h3>Habilidades</h3>
+                <div class="highlight-box">
+                    <strong>Homing Attack:</strong> Pode ser usado para pular obstáculos rapidamente ou atordoar levemente um killer se usado no momento certo.
+                </div>
+                
+                <h3>Lore</h3>
+                <p>Aprisionado em uma memória distorcida, Sonic precisa usar cada gota de sua velocidade para não se tornar apenas mais uma alma no mural de Lord X.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="supersonic" class="page-overlay">
+        <div class="flash-card">
+            <a href="#" class="close-btn">&times;</a>
+            <div class="card-image">
+                <img src="https://path-to-image/supersonic_rwk.png" alt="Super Sonic RWK">
+            </div>
+            <div class="card-content">
+                <h2 class="survivor-name">Super Sonic (Reworked)</h2>
+                <p><em>Exceção de Servidor Privado.</em> A forma definitiva de esperança contra o abismo.</p>
+                
+                <h3>Passiva: Chaos Aura</h3>
+                <p>Emite uma luz que revela
